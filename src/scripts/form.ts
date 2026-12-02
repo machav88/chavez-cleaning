@@ -138,8 +138,6 @@ function init(form: HTMLFormElement) {
 
 document.querySelectorAll<HTMLFormElement>('form[data-quote-form]').forEach(init);
 
-// Click tracking for contact links (no-op unless analytics is configured).
-document.addEventListener('click', (e) => {
-  const a = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
-  if (a) track(a.dataset.track!, { location: location.pathname });
+// Contact-link click events (call/SMS/email) are sent by the GA4 snippet in BaseLayout.
+
 });

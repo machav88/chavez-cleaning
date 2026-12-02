@@ -101,16 +101,37 @@ const jsonLd = graph(
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    {ENV.ga4Id && ENV.indexable && (
-      <>
-        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ENV.ga4Id}`}></script>
-        <script is:inline define:vars={{ id: ENV.ga4Id }}>
+    {ENV.ga4Id && (
+      <script is:inline define:vars={{ id: ENV.ga4Id }}>
+        (function () {
+          // GA4 only on the production domain (never on localhost or preview URLs).
+          var h = location.hostname;
+          if (h !== 'chavezhousecleaning.com' && h !== 'www.chavezhousecleaning.com') return;
+          if (window.__chavezGa) return;
+          window.__chavezGa = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+          document.head.appendChild(s);
           window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
+          window.gtag = function () { dataLayer.push(arguments); };
           gtag('js', new Date());
           gtag('config', id);
-        </script>
-      </>
+          // Contact clicks: phone, SMS and email links anywhere on the page.
+          var map = { 'tel:': 'call_click', 'sms:': 'sms_click', 'mailto:': 'email_click' };
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[href]');
+            if (!a) return;
+            var href = a.getAttribute('href');
+            for (var k in map) {
+              if (href.toLowerCase().indexOf(k) === 0) {
+                gtag('event', map[k], { link_url: href.split('?')[0], link_location: a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : a.closest('.mobile-bar') ? 'mobile_bar' : 'content' });
+                return;
+              }
+            }
+          });
+        })();
+      </script>
     )}
   </head>
   <body>

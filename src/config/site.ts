@@ -71,5 +71,6 @@ export const ENV = {
   })(),
   formMode: (import.meta.env.PUBLIC_FORM_MODE || 'demo') as 'demo' | 'endpoint',
   formEndpoint: (import.meta.env.PUBLIC_FORM_ENDPOINT || '') as string,
-  ga4Id: (import.meta.env.PUBLIC_GA4_ID || '') as string,
+  /** GA4 property for chavezhousecleaning.com; loads only on the production domain. */
+  ga4Id: (import.meta.env.PUBLIC_GA4_ID || 'G-PHSMZXE32L') as string,
 };
