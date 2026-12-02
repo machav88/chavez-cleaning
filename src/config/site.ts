@@ -63,7 +63,12 @@ export const SITE = {
 /** Runtime flags derived from the environment. */
 export const ENV = {
   /** Only true on the real production build (Cloudflare build variable). */
-  indexable: import.meta.env.SITE_INDEXABLE === 'true' || process.env.SITE_INDEXABLE === 'true',
+  indexable: (() => {
+    const forced = process.env.SITE_INDEXABLE ?? import.meta.env.SITE_INDEXABLE;
+    if (forced !== undefined && forced !== '') return forced === 'true';
+    // Cloudflare Workers Builds / Pages: the main branch is production.
+    return (process.env.WORKERS_CI_BRANCH || process.env.CF_PAGES_BRANCH) === 'main';
+  })(),
   formMode: (import.meta.env.PUBLIC_FORM_MODE || 'demo') as 'demo' | 'endpoint',
   formEndpoint: (import.meta.env.PUBLIC_FORM_ENDPOINT || '') as string,
   ga4Id: (import.meta.env.PUBLIC_GA4_ID || '') as string,
