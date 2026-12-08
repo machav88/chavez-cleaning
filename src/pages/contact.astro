@@ -47,6 +47,9 @@ const description =
           <Icon name="pin" size={18} /><span>Mobile team based in East Dallas (75223), serving <a href="/service-areas/dallas/">Uptown &amp; East Dallas</a>,
           <a href="/service-areas/park-cities/">the Park Cities</a> and <a href="/service-areas/">nearby areas</a>. {SITE.listings.google && <a href={SITE.listings.google} rel="noopener" target="_blank">See us on Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a>}</span>
         </p>
+        <div class="map">
+          <iframe src="https://maps.google.com/maps?cid=16213525298243072727&output=embed" title="Chavez House Cleaning on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </div>
     </div>
   </section>
@@ -74,6 +77,8 @@ const description =
   .area-note { display: flex; gap: 0.5rem; align-items: flex-start; margin-top: 1.5rem; color: #c4d4e6; font-size: 0.95rem; }
   .area-note :global(svg) { flex: none; margin-top: 0.2rem; color: var(--mint); }
   .form-lift { min-width: 0; }
+  .map { margin-top: 1.25rem; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; background: rgb(255 255 255 / 0.06); }
+  .map iframe { display: block; width: 100%; height: 100%; border: 0; }
   .fq-card { margin-bottom: 2rem; }
   .fq-h { color: #fff; font-size: 1.4rem; margin: 0 0 0.6rem; }
   @media (min-width: 960px) { .grid { align-items: start !important; } }

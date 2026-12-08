@@ -42,6 +42,7 @@ const year = new Date().getFullYear();
         <li><a href={SITE.phone.sms} data-track="sms_click"><Icon name="message" size={18} />{t.cta.text}</a></li>
         <li><a href={`mailto:${SITE.email}`} data-track="email_click"><Icon name="mail" size={18} /><span class="email">{SITE.email}</span></a></li>
         {SITE.listings.google && <li><a href={SITE.listings.google} rel="noopener" target="_blank"><Icon name="pin" size={18} />Find us on Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a></li>}
+        {SITE.listings.googleReview && <li><a href={SITE.listings.googleReview} rel="noopener" target="_blank" data-track="review_click"><Icon name="star" size={18} />Leave us a Google review<span class="visually-hidden"> (opens in a new tab)</span></a></li>}
       </ul>
     </div>
   </div>

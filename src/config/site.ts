@@ -32,8 +32,8 @@ export const SITE = {
   listings: {
     /** Google Business Profile (CID from the old site's map link). */
     google: 'https://maps.google.com/?cid=16213525298243072727' as null | string,
-    /** Write-a-review link: needs the place ID from the GBP dashboard. */
-    googleReview: null as null | string,
+    /** Write-a-review link from the GBP dashboard (also served at /review/). */
+    googleReview: 'https://g.page/r/CddylhZbAwLhEBM/review' as null | string,
     bbb: null as null | string,
     yelp: null as null | string,
   },

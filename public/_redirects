@@ -3,6 +3,10 @@
 # specific rules first, splats last. Inventory: ../web vieja/urls-viejas.txt +
 # ../web vieja/paginas-zonas.txt (see docs/REDIRECTS.md).
 
+# Short link for asking customers for a Google review (easy to say on the phone).
+/review   https://g.page/r/CddylhZbAwLhEBM/review   302
+/review/  https://g.page/r/CddylhZbAwLhEBM/review   302
+
 # Old sitemaps (Yoast / WordPress)
 /sitemap.xml                 /sitemap-index.xml   301
 /sitemap_index.xml           /sitemap-index.xml   301
